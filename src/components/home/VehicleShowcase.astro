@@ -1,0 +1,148 @@
+---
+import { Check } from 'lucide-astro';
+import type { Locale } from '../../config/site';
+import { translate } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+
+const tabs = [
+  {
+    id: 'cabin',
+    label: t('vehicle.tab.cabin'),
+    image: '/images/van/2326397_0.webp',
+    alt: locale === 'th' ? 'ภายในห้องโดยสารรถตู้ VIP' : 'VIP van cabin interior',
+  },
+  {
+    id: 'karaoke',
+    label: t('vehicle.tab.karaoke'),
+    image: '/images/van/2326398_0.webp',
+    alt: locale === 'th' ? 'ชุดคาราโอเกะในรถ' : 'Onboard karaoke system',
+  },
+  {
+    id: 'luggage',
+    label: t('vehicle.tab.luggage'),
+    image: '/images/van/2326400_0.webp',
+    alt: locale === 'th' ? 'พื้นที่เก็บสัมภาระ' : 'Luggage space',
+  },
+];
+
+const specs = [
+  t('vehicle.spec.seats'),
+  t('vehicle.spec.karaoke'),
+  t('vehicle.spec.ac'),
+  t('vehicle.spec.charge'),
+  t('vehicle.spec.luggage'),
+];
+---
+
+<section id="van" class="bg-white px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
+    <div>
+      <h2 class="font-display text-xl font-bold leading-snug text-brand-navy sm:text-3xl">
+        {t('vehicle.heading')}
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-ink-muted">
+        {t('vehicle.body')}
+      </p>
+
+      <ul class="mt-6 space-y-3">
+        {
+          specs.map((spec) => (
+            <li class="flex items-start gap-3 text-sm font-medium text-ink-primary sm:text-base">
+              <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-yellow text-brand-navy">
+                <Check class="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+              {spec}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <div
+        class="mb-4 flex flex-wrap gap-2"
+        role="tablist"
+        aria-label={locale === 'th' ? 'แกลเลอรีรถตู้' : 'Van gallery tabs'}
+      >
+        {
+          tabs.map((tab, index) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${tab.id}`}
+              aria-selected={index === 0 ? 'true' : 'false'}
+              aria-controls={`panel-${tab.id}`}
+              data-vehicle-tab={tab.id}
+              class:list={[
+                'min-h-11 rounded-full px-4 py-2 text-sm font-semibold transition',
+                index === 0
+                  ? 'bg-brand-navy text-brand-yellow'
+                  : 'bg-surface-light text-ink-muted hover:text-brand-navy',
+              ]}
+            >
+              {tab.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-brand-navy-dark shadow-sm">
+        {
+          tabs.map((tab, index) => (
+            <div
+              role="tabpanel"
+              id={`panel-${tab.id}`}
+              aria-labelledby={`tab-${tab.id}`}
+              data-vehicle-panel={tab.id}
+              class:list={['relative aspect-[4/3]', index !== 0 && 'hidden']}
+            >
+              <img
+                src={tab.image}
+                alt={tab.alt}
+                class="h-full w-full object-cover"
+                width="800"
+                height="600"
+                loading={index === 0 ? 'eager' : 'lazy'}
+              />
+              {tab.id === 'karaoke' && (
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-navy to-transparent p-4">
+                  <p class="text-sm font-bold text-brand-yellow">
+                    {t('vehicle.spec.karaoke')}
+                  </p>
+                </div>
+              )}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-vehicle-tab]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-vehicle-panel]');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const id = tab.dataset.vehicleTab;
+      tabs.forEach((btn) => {
+        const active = btn.dataset.vehicleTab === id;
+        btn.setAttribute('aria-selected', String(active));
+        btn.classList.toggle('bg-brand-navy', active);
+        btn.classList.toggle('text-brand-yellow', active);
+        btn.classList.toggle('bg-surface-light', !active);
+        btn.classList.toggle('text-ink-muted', !active);
+      });
+      panels.forEach((panel) => {
+        panel.classList.toggle('hidden', panel.dataset.vehiclePanel !== id);
+      });
+    });
+  });
+</script>

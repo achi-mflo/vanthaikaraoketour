@@ -1,0 +1,99 @@
+---
+import { siteConfig, type Locale } from '../../config/site';
+import { translate } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+---
+
+<section id="booking" class="bg-white px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+  <div class="mx-auto max-w-6xl overflow-hidden rounded-3xl bg-gradient-to-br from-brand-navy via-brand-navy to-brand-sky px-6 py-12 text-white sm:px-10 sm:py-14">
+    <div class="mx-auto max-w-3xl text-center">
+      <h2 class="font-display text-2xl font-extrabold leading-tight sm:text-4xl">
+        {t('booking.heading')}
+      </h2>
+      <p class="mt-4 text-base text-white/85 sm:text-lg">
+        {t('booking.subheading')}
+      </p>
+
+      <div class="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <a
+          href={siteConfig.phoneTel}
+          class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-yellow px-6 py-3.5 text-base font-bold text-brand-navy transition hover:bg-brand-yellow-hover"
+        >
+          {t('booking.call')} · {siteConfig.phoneDisplay}
+        </a>
+        <a
+          href={siteConfig.lineUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-base font-bold text-ink-primary"
+        >
+          <img
+            src={siteConfig.icons.line}
+            alt=""
+            width="24"
+            height="24"
+            class="h-6 w-6 rounded-md"
+            loading="lazy"
+          />
+          {t('booking.line')}
+        </a>
+        <a
+          href={siteConfig.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-base font-bold text-ink-primary"
+        >
+          <img
+            src={siteConfig.icons.whatsapp}
+            alt=""
+            width="24"
+            height="24"
+            class="h-6 w-6 rounded-md"
+            loading="lazy"
+          />
+          {t('booking.whatsapp')}
+        </a>
+        <a
+          href={siteConfig.social.facebook}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-base font-bold text-ink-primary"
+        >
+          <img
+            src={siteConfig.icons.facebook}
+            alt=""
+            width="24"
+            height="24"
+            class="h-6 w-6 rounded-md"
+            loading="lazy"
+          />
+          {t('booking.facebook')}
+        </a>
+        <a
+          href={siteConfig.emailMailto}
+          class="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/40 bg-white/10 px-6 py-3.5 text-base font-semibold text-white backdrop-blur-sm"
+        >
+          {t('booking.email')}
+        </a>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-2">
+        <span class="rounded-lg bg-brand-yellow px-3 py-1.5 text-xs font-bold text-brand-navy">
+          {t('booking.paypal')}
+        </span>
+        <span class="rounded-lg bg-white/15 px-3 py-1.5 text-xs font-semibold">
+          {t('booking.trust24')}
+        </span>
+        <span class="rounded-lg bg-white/15 px-3 py-1.5 text-xs font-semibold">
+          {t('booking.trustVip')}
+        </span>
+      </div>
+    </div>
+  </div>
+</section>

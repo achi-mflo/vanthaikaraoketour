@@ -1,0 +1,44 @@
+---
+import type { Locale } from '../../config/site';
+import { translate } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+
+const faqs = [
+  { q: t('faq.1.q'), a: t('faq.1.a') },
+  { q: t('faq.2.q'), a: t('faq.2.a') },
+  { q: t('faq.3.q'), a: t('faq.3.a') },
+];
+---
+
+<section id="faq" class="bg-surface-light px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+  <div class="mx-auto max-w-3xl">
+    <div class="mb-8 text-center">
+      <h2 class="font-display text-xl font-bold leading-snug text-brand-navy sm:text-3xl">
+        {t('faq.heading')}
+      </h2>
+      <p class="mt-2 text-ink-muted">{t('faq.subheading')}</p>
+    </div>
+
+    <div class="space-y-3">
+      {
+        faqs.map((faq) => (
+          <details class="group rounded-2xl border border-slate-200/80 bg-white open:shadow-sm">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left font-display text-base font-bold text-ink-primary sm:text-lg [&::-webkit-details-marker]:hidden">
+              <span>{faq.q}</span>
+              <span class="shrink-0 text-brand-sky transition group-open:rotate-45">+</span>
+            </summary>
+            <div class="border-t border-slate-100 px-5 pt-3 pb-5 text-sm leading-relaxed text-ink-muted sm:text-base">
+              {faq.a}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

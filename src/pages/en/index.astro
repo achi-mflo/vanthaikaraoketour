@@ -1,0 +1,38 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import HeroSection from '../../components/home/HeroSection.astro';
+import ValueProps from '../../components/home/ValueProps.astro';
+import ServicesPreview from '../../components/home/ServicesPreview.astro';
+import VehicleShowcase from '../../components/home/VehicleShowcase.astro';
+import PopularRoutes from '../../components/home/PopularRoutes.astro';
+import GallerySection from '../../components/home/GallerySection.astro';
+import FaqSection from '../../components/home/FaqSection.astro';
+import BookingCta from '../../components/home/BookingCta.astro';
+import { translate } from '../../i18n/utils';
+
+const locale = 'en' as const;
+const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+
+const faqSchema = [
+  { question: t('faq.1.q'), answer: t('faq.1.a') },
+  { question: t('faq.2.q'), answer: t('faq.2.a') },
+  { question: t('faq.3.q'), answer: t('faq.3.a') },
+];
+---
+
+<MainLayout
+  locale={locale}
+  title={t('meta.homeTitle')}
+  description={t('meta.homeDesc')}
+  canonicalPath="/en/"
+  faqSchema={faqSchema}
+>
+  <HeroSection locale={locale} />
+  <ValueProps locale={locale} />
+  <ServicesPreview locale={locale} />
+  <VehicleShowcase locale={locale} />
+  <PopularRoutes locale={locale} />
+  <GallerySection locale={locale} />
+  <FaqSection locale={locale} />
+  <BookingCta locale={locale} />
+</MainLayout>

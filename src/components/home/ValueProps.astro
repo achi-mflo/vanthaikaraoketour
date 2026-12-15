@@ -1,0 +1,46 @@
+---
+import { Armchair, Mic2, Van, CreditCard } from 'lucide-astro';
+import type { Locale } from '../../config/site';
+import { translate } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+
+const items = [
+  { icon: Armchair, title: t('value.1.title'), body: t('value.1.body') },
+  { icon: Mic2, title: t('value.2.title'), body: t('value.2.body') },
+  { icon: Van, title: t('value.3.title'), body: t('value.3.body') },
+  { icon: CreditCard, title: t('value.4.title'), body: t('value.4.body') },
+];
+---
+
+<section class="relative z-10 -mt-6 bg-surface-light px-4 pb-16 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-8 max-w-2xl pt-10">
+      <h2 class="font-display text-xl font-bold leading-snug text-brand-navy sm:text-3xl">
+        {t('value.heading')}
+      </h2>
+      <p class="mt-2 text-ink-muted">{t('value.subheading')}</p>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        items.map(({ icon: Icon, title, body }) => (
+          <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+            <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-navy text-brand-yellow">
+              <Icon class="h-5 w-5" aria-hidden="true" />
+            </div>
+            <h3 class="font-display text-lg font-bold text-ink-primary sm:text-xl">
+              {title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,114 @@
+---
+import { Plane, Waves, Landmark, TreePine, Users, Clock } from 'lucide-astro';
+import { siteConfig, type Locale } from '../../config/site';
+import { translate } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+const prefix = locale === 'en' ? '/en' : '';
+const primaryHref = locale === 'en' ? siteConfig.whatsapp : siteConfig.lineUrl;
+
+const services = [
+  { icon: Plane, label: t('services.airport') },
+  { icon: Waves, label: t('services.beach') },
+  { icon: Landmark, label: t('services.temple') },
+  { icon: TreePine, label: t('services.nature') },
+  { icon: Users, label: t('services.group') },
+  { icon: Clock, label: t('services.always') },
+];
+---
+
+<section id="home" class="relative overflow-hidden bg-brand-navy-dark">
+  <div class="relative min-h-[70vh] lg:min-h-[78vh]">
+    <img
+      src="/images/van/901093304_1646198453963198_1303210087583301501_n.webp"
+      alt={locale === 'th' ? 'รถตู้ VIP Van Thai Karaoke Tour' : 'Van Thai Karaoke Tour VIP van'}
+      class="absolute inset-0 h-full w-full object-cover object-center"
+      width="1600"
+      height="900"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-brand-navy-dark via-brand-navy/85 to-brand-navy/55"
+    >
+    </div>
+
+    <div class="relative mx-auto flex min-h-[70vh] max-w-6xl flex-col justify-end px-4 pb-10 pt-24 sm:px-6 lg:min-h-[78vh] lg:justify-center lg:px-8 lg:pb-16 lg:pt-20">
+      <div class="max-w-3xl animate-[fadeUp_0.7s_ease-out]">
+        <p
+          class="inline-flex rounded-full bg-brand-yellow px-3 py-1 text-xs font-bold tracking-wide text-brand-navy sm:text-sm"
+        >
+          {t('hero.badge')}
+        </p>
+        <h1
+          class="mt-4 font-display text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl"
+        >
+          {t('hero.title')}
+        </h1>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+          {t('hero.subtitle')}
+        </p>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a
+            href={primaryHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-yellow px-6 py-3.5 text-base font-bold text-brand-navy shadow-sm transition-all hover:bg-brand-yellow-hover active:scale-[0.98]"
+          >
+            {t('hero.ctaPrimary')}
+          </a>
+          <a
+            href={`${prefix}/#routes`}
+            class="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/40 bg-white/15 px-6 py-3.5 text-base font-semibold text-white backdrop-blur-sm transition hover:bg-white/25"
+          >
+            {t('hero.ctaSecondary')}
+          </a>
+          <a
+            href={siteConfig.phoneTel}
+            class="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/30 px-6 py-3.5 text-base font-semibold text-white/95 transition hover:bg-white/10 sm:hidden"
+          >
+            {t('hero.callCta')}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-b-4 border-brand-yellow bg-brand-navy">
+    <ul
+      class="mx-auto grid max-w-6xl grid-cols-3 gap-px sm:grid-cols-3 lg:grid-cols-6"
+    >
+      {
+        services.map(({ icon: Icon, label }, index) => (
+          <li
+            class="flex flex-col items-center gap-2 px-3 py-5 text-center animate-[fadeUp_0.6s_ease-out_both]"
+            style={`animation-delay: ${120 + index * 60}ms`}
+          >
+            <Icon class="h-6 w-6 text-brand-yellow" aria-hidden="true" />
+            <span class="text-[11px] font-semibold leading-snug text-white sm:text-xs">
+              {label}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

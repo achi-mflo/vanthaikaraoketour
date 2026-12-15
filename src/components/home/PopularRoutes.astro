@@ -1,0 +1,90 @@
+---
+import { getCollection } from 'astro:content';
+import { ArrowRight } from 'lucide-astro';
+import { siteConfig, type Locale } from '../../config/site';
+import { translate } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+const prefix = locale === 'en' ? '/en' : '';
+
+const routes = (await getCollection('routes'))
+  .filter((entry) => entry.data.locale === locale)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const chatHref = locale === 'en' ? siteConfig.whatsapp : siteConfig.lineUrl;
+---
+
+<section id="routes" class="bg-surface-light px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-8 max-w-2xl">
+      <h2 class="font-display text-xl font-bold leading-snug text-brand-navy sm:text-3xl">
+        {t('routes.heading')}
+      </h2>
+      <p class="mt-2 text-ink-muted">{t('routes.subheading')}</p>
+    </div>
+
+    <div
+      class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 lg:grid-cols-3"
+    >
+      {
+        routes.map((route) => (
+          <article class="w-[85%] shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-shadow hover:shadow-md sm:w-auto">
+            <a href={`${prefix}/routes/${route.data.routeSlug}`} class="block">
+              <div class="aspect-[16/9] overflow-hidden bg-slate-100">
+                <img
+                  src={route.data.image}
+                  alt={route.data.title}
+                  class="h-full w-full object-cover transition duration-500 hover:scale-105"
+                  width="640"
+                  height="360"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-5">
+                <p class="text-xs font-bold tracking-wide text-brand-sky uppercase">
+                  {route.data.duration}
+                </p>
+                <h3 class="mt-2 font-display text-lg font-bold text-ink-primary sm:text-xl">
+                  {route.data.title}
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+                  {route.data.description}
+                </p>
+                <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand-navy">
+                  {t('routes.viewAll')}
+                  <ArrowRight class="h-4 w-4" aria-hidden="true" />
+                </span>
+              </div>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+
+    <div
+      class="mt-8 overflow-hidden rounded-2xl bg-brand-navy px-6 py-8 text-white sm:px-8 sm:py-10"
+    >
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-2xl">
+          <h3 class="font-display text-xl font-bold sm:text-2xl">
+            {t('routes.customTitle')}
+          </h3>
+          <p class="mt-2 text-white/80">{t('routes.customBody')}</p>
+        </div>
+        <a
+          href={chatHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-12 shrink-0 items-center justify-center rounded-xl bg-brand-yellow px-6 py-3.5 text-base font-bold text-brand-navy transition hover:bg-brand-yellow-hover"
+        >
+          {t('routes.customCta')}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

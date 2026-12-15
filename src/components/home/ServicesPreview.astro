@@ -1,0 +1,70 @@
+---
+import { ArrowRight } from 'lucide-astro';
+import type { Locale } from '../../config/site';
+import { getServices, getServiceCopy } from '../../data/services';
+import { translate } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+const prefix = locale === 'en' ? '/en' : '';
+const items = getServices();
+---
+
+<section id="services" class="bg-white px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-xl font-bold leading-snug text-brand-navy sm:text-3xl">
+          {t('servicesPage.heading')}
+        </h2>
+        <p class="mt-2 text-ink-muted">{t('servicesPage.subheading')}</p>
+      </div>
+      <a
+        href={`${prefix}/services`}
+        class="inline-flex items-center gap-1.5 text-sm font-bold text-brand-navy hover:underline"
+      >
+        {t('servicesPage.viewAll')}
+        <ArrowRight class="h-4 w-4" aria-hidden="true" />
+      </a>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        items.map((item) => {
+          const copy = getServiceCopy(item, locale);
+          return (
+            <a
+              href={`${prefix}/services/${item.slug}`}
+              class="group overflow-hidden rounded-2xl border border-slate-200/80 bg-surface-light transition-shadow hover:shadow-md"
+            >
+              <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+                <img
+                  src={item.image}
+                  alt={copy.title}
+                  class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  width="640"
+                  height="400"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-5">
+                <h3 class="font-display text-lg font-bold text-ink-primary sm:text-xl">
+                  {copy.shortTitle}
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-ink-muted">{copy.summary}</p>
+                <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand-navy">
+                  {t('servicesPage.learnMore')}
+                  <ArrowRight class="h-4 w-4" aria-hidden="true" />
+                </span>
+              </div>
+            </a>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

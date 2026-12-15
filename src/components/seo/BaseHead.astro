@@ -1,0 +1,131 @@
+---
+import '../../styles/global.css';
+import { siteConfig, type Locale } from '../../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+  canonicalPath?: string;
+  image?: string;
+  faqSchema?: Array<{ question: string; answer: string }>;
+}
+
+const {
+  title,
+  description,
+  locale,
+  canonicalPath = '/',
+  image = '/images/vanthaikaraoketour-cover.webp',
+  faqSchema,
+} = Astro.props;
+
+const normalizePath = (path: string) => {
+  if (!path || path === '/') return '/';
+  return path.endsWith('/') ? path.slice(0, -1) : path;
+};
+
+const currentPath = normalizePath(canonicalPath);
+const thPath =
+  locale === 'en'
+    ? normalizePath(currentPath.replace(/^\/en/, '') || '/')
+    : currentPath;
+const enPath =
+  locale === 'en'
+    ? currentPath.startsWith('/en')
+      ? currentPath
+      : `/en${currentPath === '/' ? '' : currentPath}`
+    : currentPath === '/'
+      ? '/en'
+      : `/en${currentPath}`;
+
+const canonicalURL = new URL(currentPath === '/' ? '/' : currentPath, siteConfig.url);
+const ogImage = new URL(image, siteConfig.url);
+const thHref = new URL(thPath === '/' ? '/' : thPath, siteConfig.url).href;
+const enHref = new URL(enPath, siteConfig.url).href;
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['TravelAgency', 'LocalBusiness'],
+  name: siteConfig.name,
+  url: siteConfig.url,
+  telephone: '+66837763995',
+  email: siteConfig.email,
+  image: ogImage.href,
+  areaServed: siteConfig.areaServed,
+  paymentAccepted: siteConfig.paymentAccepted.join(', '),
+  sameAs: [siteConfig.social.facebook, siteConfig.lineUrl],
+  employee: {
+    '@type': 'Person',
+    name: siteConfig.ownerName,
+    email: siteConfig.email,
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressCountry: 'TH',
+  },
+};
+
+const faqPageSchema = faqSchema?.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqSchema.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    }
+  : null;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" href="/favicon.ico" />
+<meta name="generator" content={Astro.generator} />
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalURL.href} />
+
+<link rel="alternate" hreflang="th" href={thHref} />
+<link rel="alternate" hreflang="en" href={enHref} />
+<link rel="alternate" hreflang="x-default" href={siteConfig.url + '/'} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={siteConfig.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalURL.href} />
+<meta property="og:image" content={ogImage.href} />
+<meta property="og:locale" content={locale === 'th' ? 'th_TH' : 'en_US'} />
+<meta
+  property="og:locale:alternate"
+  content={locale === 'th' ? 'en_US' : 'th_TH'}
+/>
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage.href} />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Prompt:wght@600;700;800&display=swap"
+  rel="stylesheet"
+/>
+
+<script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+{
+  faqPageSchema && (
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(faqPageSchema)}
+    />
+  )
+}

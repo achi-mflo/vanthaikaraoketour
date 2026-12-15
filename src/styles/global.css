@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-navy: #0a2463;
+  --color-brand-navy-dark: #06163d;
+  --color-brand-yellow: #ffe600;
+  --color-brand-yellow-hover: #eab308;
+  --color-brand-sky: #0284c7;
+  --color-surface-light: #f8fafc;
+  --color-surface-white: #ffffff;
+  --color-ink-primary: #0f172a;
+  --color-ink-muted: #475569;
+  --color-line-green: #06c755;
+  --color-whatsapp-green: #25d366;
+
+  --font-display: "Prompt", "IBM Plex Sans Thai", sans-serif;
+  --font-sans: "IBM Plex Sans Thai", "Inter", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface-white font-sans text-base leading-relaxed text-ink-primary antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-sky;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}

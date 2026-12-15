@@ -1,0 +1,144 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { siteConfig } from '../../config/site';
+import {
+  getServiceCopy,
+  getServices,
+} from '../../data/services';
+import { translate } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return getServices().map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+const locale = 'th' as const;
+const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+const copy = getServiceCopy(item, locale);
+const related = getServices().filter((entry) => entry.slug !== item.slug);
+---
+
+<MainLayout
+  locale={locale}
+  title={copy.seoTitle}
+  description={copy.seoDescription}
+  canonicalPath={`/services/${item.slug}`}
+  image={item.image}
+>
+  <article>
+    <section class="relative overflow-hidden bg-brand-navy-dark">
+      <img
+        src={item.image}
+        alt={copy.title}
+        class="absolute inset-0 h-full w-full object-cover opacity-45"
+        width="1200"
+        height="675"
+        loading="eager"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-brand-navy-dark via-brand-navy/80 to-brand-navy/50"></div>
+      <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <a href="/services" class="text-sm font-semibold text-brand-yellow hover:underline">
+          ← {t('servicesPage.heading')}
+        </a>
+        <h1 class="mt-4 max-w-3xl font-display text-2xl font-extrabold text-white sm:text-4xl lg:text-5xl">
+          {copy.title}
+        </h1>
+        <p class="mt-4 max-w-2xl text-base text-white/85 sm:text-lg">{copy.summary}</p>
+        <a
+          href={siteConfig.lineUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-yellow px-6 py-3.5 text-base font-bold text-brand-navy"
+        >
+          <img src={siteConfig.icons.line} alt="" width="22" height="22" class="h-5 w-5 rounded-[4px]" />
+          {t('servicesPage.bookService')}
+        </a>
+      </div>
+    </section>
+
+    <section class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.4fr_0.8fr] lg:px-8">
+      <div class="space-y-4 text-base leading-relaxed text-ink-muted">
+        {copy.body.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+
+      <aside class="space-y-4">
+        <div class="rounded-2xl border border-slate-200 bg-surface-light p-5">
+          <h2 class="font-display text-lg font-bold text-brand-navy">
+            {t('servicesPage.details')}
+          </h2>
+          <dl class="mt-4 space-y-3 text-sm">
+            <div>
+              <dt class="font-semibold text-brand-sky">{t('servicesPage.audience')}</dt>
+              <dd class="mt-1 text-ink-muted">{copy.audience}</dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-brand-sky">{t('servicesPage.capacity')}</dt>
+              <dd class="mt-1 text-ink-muted">{copy.capacity}</dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-brand-sky">{t('servicesPage.highlight')}</dt>
+              <dd class="mt-1 text-ink-muted">{copy.highlight}</dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-brand-sky">{t('servicesPage.price')}</dt>
+              <dd class="mt-1 text-ink-muted">{copy.price}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="rounded-2xl bg-brand-navy p-5 text-white">
+          <p class="text-sm text-white/80">{siteConfig.ownerName}</p>
+          <p class="mt-1 font-semibold">{siteConfig.phoneDisplay}</p>
+          <div class="mt-4 flex flex-col gap-2">
+            <a
+              href={siteConfig.phoneTel}
+              class="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-yellow font-bold text-brand-navy"
+            >
+              {t('booking.call')}
+            </a>
+            <a
+              href={siteConfig.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-white font-bold text-ink-primary"
+            >
+              <img src={siteConfig.icons.whatsapp} alt="" width="20" height="20" class="h-5 w-5 rounded-[4px]" />
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    {
+      related.length > 0 && (
+        <section class="border-t border-slate-200 bg-surface-light px-4 py-14 sm:px-6 lg:px-8">
+          <div class="mx-auto max-w-6xl">
+            <h2 class="font-display text-xl font-bold text-brand-navy sm:text-2xl">
+              {t('servicesPage.otherServices')}
+            </h2>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              {related.map((entry) => {
+                const relatedCopy = getServiceCopy(entry, locale);
+                return (
+                  <a
+                    href={`/services/${entry.slug}`}
+                    class="rounded-2xl border border-slate-200 bg-white p-5 transition hover:shadow-md"
+                  >
+                    <h3 class="font-display text-lg font-bold text-ink-primary">
+                      {relatedCopy.shortTitle}
+                    </h3>
+                    <p class="mt-2 text-sm text-ink-muted">{relatedCopy.summary}</p>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )
+    }
+  </article>
+</MainLayout>

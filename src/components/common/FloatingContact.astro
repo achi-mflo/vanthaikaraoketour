@@ -1,0 +1,120 @@
+---
+import { siteConfig, type Locale } from '../../config/site';
+import { translate } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+---
+
+<!-- Mobile bottom bar -->
+<div
+  class="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white px-3 py-2 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] md:hidden"
+>
+  <div class="grid grid-cols-3 gap-2">
+    <a
+      href={siteConfig.phoneTel}
+      class="inline-flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl bg-brand-navy px-2 text-xs font-bold text-white"
+    >
+      {t('float.call')}
+    </a>
+    <a
+      href={siteConfig.lineUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-2 text-xs font-bold text-ink-primary"
+    >
+      <img
+        src={siteConfig.icons.line}
+        alt=""
+        width="22"
+        height="22"
+        class="h-5 w-5 rounded-[5px]"
+        loading="lazy"
+      />
+      {t('float.line')}
+    </a>
+    <a
+      href={siteConfig.whatsapp}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-2 text-xs font-bold text-ink-primary"
+    >
+      <img
+        src={siteConfig.icons.whatsapp}
+        alt=""
+        width="22"
+        height="22"
+        class="h-5 w-5 rounded-[5px]"
+        loading="lazy"
+      />
+      {t('float.whatsapp')}
+    </a>
+  </div>
+</div>
+
+<!-- Desktop floating stack -->
+<div class="fixed right-6 bottom-6 z-50 hidden flex-col gap-2 md:flex">
+  <a
+    href={siteConfig.phoneTel}
+    class="inline-flex h-12 items-center gap-2 rounded-full bg-brand-navy px-4 text-sm font-semibold text-white shadow-lg transition hover:bg-brand-navy-dark"
+    aria-label={t('float.call')}
+  >
+    <span class="inline-block h-2 w-2 rounded-full bg-brand-yellow"></span>
+    {siteConfig.phoneDisplay}
+  </a>
+  <a
+    href={siteConfig.lineUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-ink-primary shadow-lg ring-1 ring-slate-200"
+  >
+    <img
+      src={siteConfig.icons.line}
+      alt=""
+      width="22"
+      height="22"
+      class="h-5 w-5 rounded-[4px]"
+      loading="lazy"
+    />
+    {t('float.line')}
+  </a>
+  <a
+    href={siteConfig.whatsapp}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-ink-primary shadow-lg ring-1 ring-slate-200"
+  >
+    <img
+      src={siteConfig.icons.whatsapp}
+      alt=""
+      width="22"
+      height="22"
+      class="h-5 w-5 rounded-[4px]"
+      loading="lazy"
+    />
+    {t('float.whatsapp')}
+  </a>
+  <a
+    href={siteConfig.social.facebook}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-ink-primary shadow-lg ring-1 ring-slate-200"
+  >
+    <img
+      src={siteConfig.icons.facebook}
+      alt=""
+      width="22"
+      height="22"
+      class="h-5 w-5 rounded-[4px]"
+      loading="lazy"
+    />
+    {t('float.facebook')}
+  </a>
+  <div class="rounded-full bg-white px-3 py-2 text-center text-[11px] font-bold text-brand-navy shadow-md ring-1 ring-slate-200">
+    {t('float.paypal')}
+  </div>
+</div>

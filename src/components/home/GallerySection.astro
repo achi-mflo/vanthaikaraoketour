@@ -1,0 +1,250 @@
+---
+import type { Locale } from '../../config/site';
+import { translate } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+
+const photos = [
+  {
+    src: '/images/van/2317822.webp',
+    alt: locale === 'th' ? 'รถตู้ VIP ด้านหน้า' : 'VIP van front view',
+  },
+  {
+    src: '/images/van/2317824.webp',
+    alt: locale === 'th' ? 'รถตู้ VIP ด้านข้าง' : 'VIP van side view',
+  },
+  {
+    src: '/images/van/901093304_1646198453963198_1303210087583301501_n.webp',
+    alt: locale === 'th' ? 'รถตู้ VIP บนท้องถนน' : 'VIP van on the road',
+  },
+  {
+    src: '/images/van/2326397_0.webp',
+    alt: locale === 'th' ? 'ภายในห้องโดยสาร' : 'Cabin interior',
+  },
+  {
+    src: '/images/van/2326398_0.webp',
+    alt: locale === 'th' ? 'ชุดคาราโอเกะในรถ' : 'Onboard karaoke setup',
+  },
+  {
+    src: '/images/van/2326399_0.webp',
+    alt: locale === 'th' ? 'ภายในรถตู้มุมกว้าง' : 'Spacious van interior',
+  },
+  {
+    src: '/images/van/2326400_0.webp',
+    alt: locale === 'th' ? 'พื้นที่เก็บสัมภาระ' : 'Luggage space',
+  },
+  {
+    src: '/images/van/2326401_0.webp',
+    alt: locale === 'th' ? 'รายละเอียดรถตู้ VIP' : 'VIP van details',
+  },
+  {
+    src: '/images/van/2326402_0.webp',
+    alt: locale === 'th' ? 'บรรยากาศภายในรถ' : 'In-van atmosphere',
+  },
+  {
+    src: '/images/customers/481577673_1135764251673290_2900388632065762257_n.webp',
+    alt: locale === 'th' ? 'ลูกค้าทริปกลุ่ม' : 'Group trip customers',
+  },
+  {
+    src: '/images/customers/485731519_1150439533539095_2693054816385107026_n.webp',
+    alt: locale === 'th' ? 'ทริปท่องเที่ยววันเดย์' : 'Day-trip outing',
+  },
+  {
+    src: '/images/customers/486295890_1150582810191434_5691460029835991639_n.webp',
+    alt: locale === 'th' ? 'ทริปท่องเที่ยว' : 'Tour day out',
+  },
+  {
+    src: '/images/customers/486818522_1153883986527983_5764088935791588403_n.webp',
+    alt: locale === 'th' ? 'ลูกค้าทริปพัทยา' : 'Pattaya trip customers',
+  },
+  {
+    src: '/images/customers/486961800_1153882233194825_5455961543192980804_n.webp',
+    alt: locale === 'th' ? 'ประสบการณ์ลูกค้า' : 'Customer experience',
+  },
+  {
+    src: '/images/customers/492550963_1176519284264453_7046420983850225544_n.webp',
+    alt: locale === 'th' ? 'ทริปเขาใหญ่' : 'Khao Yai trip',
+  },
+  {
+    src: '/images/customers/842229.webp',
+    alt: locale === 'th' ? 'ภาพจากทริปจริง' : 'Real trip photo',
+  },
+  {
+    src: '/images/customers/842234.webp',
+    alt: locale === 'th' ? 'ภาพจากทริปจริง 2' : 'Real trip photo 2',
+  },
+  {
+    src: '/images/customers/slide_123.webp',
+    alt: locale === 'th' ? 'บรรยากาศทริปลูกค้า' : 'Customer trip atmosphere',
+  },
+  {
+    src: '/images/customers/vanpix-24-07-66.webp',
+    alt: locale === 'th' ? 'รถตู้ในทริป' : 'Van on a trip',
+  },
+];
+
+const testimonials = [
+  { name: t('gallery.t1.name'), quote: t('gallery.t1.quote') },
+  { name: t('gallery.t2.name'), quote: t('gallery.t2.quote') },
+  { name: t('gallery.t3.name'), quote: t('gallery.t3.quote') },
+];
+---
+
+<section id="gallery" class="bg-white px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-8 max-w-2xl">
+      <h2 class="font-display text-xl font-bold leading-snug text-brand-navy sm:text-3xl">
+        {t('gallery.heading')}
+      </h2>
+      <p class="mt-2 text-ink-muted">{t('gallery.subheading')}</p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      {
+        photos.map((photo, index) => (
+          <button
+            type="button"
+            class="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-slate-100 text-left focus-visible:outline-brand-sky"
+            data-gallery-open
+            data-gallery-index={index}
+            aria-label={`${t('gallery.open')} — ${photo.alt}`}
+          >
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              width="640"
+              height="480"
+              loading="lazy"
+            />
+            <span class="pointer-events-none absolute inset-0 bg-brand-navy/0 transition group-hover:bg-brand-navy/25"></span>
+            <span class="pointer-events-none absolute right-2 bottom-2 rounded-lg bg-black/55 px-2 py-1 text-[11px] font-semibold text-white opacity-0 transition group-hover:opacity-100">
+              {t('gallery.open')}
+            </span>
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="mt-10 grid gap-4 md:grid-cols-3">
+      {
+        testimonials.map((item) => (
+          <blockquote class="rounded-2xl border border-slate-200/80 bg-surface-light p-5">
+            <p class="text-sm leading-relaxed text-ink-primary">“{item.quote}”</p>
+            <footer class="mt-4 text-sm font-bold text-brand-navy">{item.name}</footer>
+          </blockquote>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<div
+  id="gallery-lightbox"
+  class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/90 p-4"
+  role="dialog"
+  aria-modal="true"
+  aria-label={t('gallery.lightbox')}
+>
+  <button
+    type="button"
+    id="gallery-close"
+    class="absolute top-4 right-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-xl font-bold text-white hover:bg-white/20"
+    aria-label={t('gallery.close')}
+  >
+    ×
+  </button>
+
+  <button
+    type="button"
+    id="gallery-prev"
+    class="absolute top-1/2 left-3 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20 sm:left-6"
+    aria-label={t('gallery.prev')}
+  >
+    ‹
+  </button>
+
+  <figure class="mx-auto flex max-h-[85vh] max-w-5xl flex-col items-center">
+    <img
+      id="gallery-image"
+      src=""
+      alt=""
+      class="max-h-[78vh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
+    />
+    <figcaption id="gallery-caption" class="mt-3 text-center text-sm text-white/85"></figcaption>
+    <p id="gallery-counter" class="mt-1 text-xs text-white/60"></p>
+  </figure>
+
+  <button
+    type="button"
+    id="gallery-next"
+    class="absolute top-1/2 right-3 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20 sm:right-6"
+    aria-label={t('gallery.next')}
+  >
+    ›
+  </button>
+</div>
+
+<script
+  define:vars={{
+    galleryPhotos: photos,
+    ofLabel: t('gallery.of'),
+  }}
+>
+  const lightbox = document.getElementById('gallery-lightbox');
+  const imageEl = document.getElementById('gallery-image');
+  const captionEl = document.getElementById('gallery-caption');
+  const counterEl = document.getElementById('gallery-counter');
+  const openButtons = document.querySelectorAll('[data-gallery-open]');
+  let currentIndex = 0;
+
+  function show(index) {
+    currentIndex = (index + galleryPhotos.length) % galleryPhotos.length;
+    const photo = galleryPhotos[currentIndex];
+    if (!imageEl || !captionEl || !counterEl || !photo) return;
+    imageEl.src = photo.src;
+    imageEl.alt = photo.alt;
+    captionEl.textContent = photo.alt;
+    counterEl.textContent = `${currentIndex + 1} ${ofLabel} ${galleryPhotos.length}`;
+  }
+
+  function open(index) {
+    show(index);
+    lightbox?.classList.remove('hidden');
+    lightbox?.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function close() {
+    lightbox?.classList.add('hidden');
+    lightbox?.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  openButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const index = Number(btn.getAttribute('data-gallery-index') || '0');
+      open(index);
+    });
+  });
+
+  document.getElementById('gallery-close')?.addEventListener('click', close);
+  document.getElementById('gallery-prev')?.addEventListener('click', () => show(currentIndex - 1));
+  document.getElementById('gallery-next')?.addEventListener('click', () => show(currentIndex + 1));
+
+  lightbox?.addEventListener('click', (event) => {
+    if (event.target === lightbox) close();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (lightbox?.classList.contains('hidden')) return;
+    if (event.key === 'Escape') close();
+    if (event.key === 'ArrowLeft') show(currentIndex - 1);
+    if (event.key === 'ArrowRight') show(currentIndex + 1);
+  });
+</script>
